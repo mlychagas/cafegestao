@@ -1,4 +1,4 @@
-import { HomeOutlined, EnvironmentOutlined, CalendarOutlined, ToolOutlined, TeamOutlined, ScissorOutlined, InboxOutlined, ShopOutlined, ShoppingCartOutlined, ExperimentOutlined, SolutionOutlined } from '@ant-design/icons';
+import { HomeOutlined, EnvironmentOutlined, CalendarOutlined, ToolOutlined, TeamOutlined, ScissorOutlined, InboxOutlined, ShopOutlined, ShoppingCartOutlined, ExperimentOutlined, SolutionOutlined, DollarOutlined } from '@ant-design/icons';
 
 const menuItens = [
   {
@@ -31,6 +31,7 @@ const menuItens = [
     label: 'Comercial',
     children: [
       { key: '/clientes', icon: <SolutionOutlined />, label: 'Clientes' },
+      { key: '/vendas', icon: <DollarOutlined />, label: 'Vendas' },
     ],
   },
   {

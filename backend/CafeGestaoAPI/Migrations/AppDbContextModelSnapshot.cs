@@ -398,6 +398,29 @@ namespace CafeGestaoAPI.Migrations
                     b.ToTable("ItensCompra");
                 });
 
+            modelBuilder.Entity("CafeGestaoAPI.Models.Entities.ItemVenda", b =>
+                {
+                    b.Property<int>("VendaId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LoteCafeId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Quantidade")
+                        .HasPrecision(13, 3)
+                        .HasColumnType("decimal(13,3)");
+
+                    b.Property<decimal>("ValorUnitario")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("VendaId", "LoteCafeId");
+
+                    b.HasIndex("LoteCafeId");
+
+                    b.ToTable("ItensVenda");
+                });
+
             modelBuilder.Entity("CafeGestaoAPI.Models.Entities.LoteCafe", b =>
                 {
                     b.Property<int>("Id")
@@ -438,6 +461,10 @@ namespace CafeGestaoAPI.Migrations
 
                     b.Property<int>("SafraId")
                         .HasColumnType("int");
+
+                    b.Property<decimal>("SaldoKg")
+                        .HasPrecision(13, 3)
+                        .HasColumnType("decimal(13,3)");
 
                     b.Property<decimal?>("Umidade")
                         .HasPrecision(5, 2)
@@ -863,6 +890,46 @@ namespace CafeGestaoAPI.Migrations
                     b.ToTable("Usuarios");
                 });
 
+            modelBuilder.Entity("CafeGestaoAPI.Models.Entities.Venda", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("DataAtualizacao")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("DataCriacao")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateOnly>("DataVenda")
+                        .HasColumnType("date");
+
+                    b.Property<string>("NotaFiscal")
+                        .HasMaxLength(55)
+                        .HasColumnType("varchar(55)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<decimal>("ValorTotal")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.ToTable("Vendas");
+                });
+
             modelBuilder.Entity("CafeGestaoAPI.Models.Entities.AtividadeInsumo", b =>
                 {
                     b.HasOne("CafeGestaoAPI.Models.Entities.AtividadeManejo", "AtividadeManejo")
@@ -986,6 +1053,25 @@ namespace CafeGestaoAPI.Migrations
                     b.Navigation("Insumo");
 
                     b.Navigation("OrdemCompra");
+                });
+
+            modelBuilder.Entity("CafeGestaoAPI.Models.Entities.ItemVenda", b =>
+                {
+                    b.HasOne("CafeGestaoAPI.Models.Entities.LoteCafe", "LoteCafe")
+                        .WithMany("ItensVenda")
+                        .HasForeignKey("LoteCafeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CafeGestaoAPI.Models.Entities.Venda", "Venda")
+                        .WithMany("ItensVenda")
+                        .HasForeignKey("VendaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("LoteCafe");
+
+                    b.Navigation("Venda");
                 });
 
             modelBuilder.Entity("CafeGestaoAPI.Models.Entities.LoteCafe", b =>
@@ -1138,6 +1224,17 @@ namespace CafeGestaoAPI.Migrations
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("CafeGestaoAPI.Models.Entities.Venda", b =>
+                {
+                    b.HasOne("CafeGestaoAPI.Models.Entities.Cliente", "Cliente")
+                        .WithMany("Vendas")
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Cliente");
+                });
+
             modelBuilder.Entity("CafeGestaoAPI.Models.Entities.AtividadeManejo", b =>
                 {
                     b.Navigation("Colheitas");
@@ -1147,6 +1244,11 @@ namespace CafeGestaoAPI.Migrations
                     b.Navigation("MaosObra");
 
                     b.Navigation("Talhoes");
+                });
+
+            modelBuilder.Entity("CafeGestaoAPI.Models.Entities.Cliente", b =>
+                {
+                    b.Navigation("Vendas");
                 });
 
             modelBuilder.Entity("CafeGestaoAPI.Models.Entities.Colheita", b =>
@@ -1164,6 +1266,11 @@ namespace CafeGestaoAPI.Migrations
                     b.Navigation("AtividadesInsumo");
 
                     b.Navigation("ItensCompra");
+                });
+
+            modelBuilder.Entity("CafeGestaoAPI.Models.Entities.LoteCafe", b =>
+                {
+                    b.Navigation("ItensVenda");
                 });
 
             modelBuilder.Entity("CafeGestaoAPI.Models.Entities.OrdemCompra", b =>
@@ -1201,6 +1308,11 @@ namespace CafeGestaoAPI.Migrations
                     b.Navigation("Insumos");
 
                     b.Navigation("PropriedadesRurais");
+                });
+
+            modelBuilder.Entity("CafeGestaoAPI.Models.Entities.Venda", b =>
+                {
+                    b.Navigation("ItensVenda");
                 });
 #pragma warning restore 612, 618
         }

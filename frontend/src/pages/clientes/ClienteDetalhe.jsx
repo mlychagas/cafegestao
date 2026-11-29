@@ -1,4 +1,4 @@
-import { App, Breadcrumb, Button, Card, Descriptions, Flex, Result, Spin, Tag, Typography } from 'antd';
+import { App, Breadcrumb, Button, Card, Descriptions, Empty, Flex, Result, Spin, Tag, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { inativarCliente, obterCliente, reativarCliente } from '../../api/clientesApi.js';
@@ -167,6 +167,21 @@ export function ClienteDetalhe() {
 
         <Card title="Endereço">
           <Descriptions column={COLUNAS_DESCRICAO} items={itensEndereco} />
+        </Card>
+
+        <Card title="Vendas">
+          <Empty
+            image={Empty.PRESENTED_IMAGE_SIMPLE}
+            description={
+              cliente.quantidadeVendas > 0
+                ? `${cliente.quantidadeVendas} venda(s) registrada(s) para este cliente.`
+                : 'Nenhuma venda registrada para este cliente.'
+            }
+          >
+            {cliente.quantidadeVendas > 0 && (
+              <Button onClick={() => navigate(`/vendas?clienteId=${cliente.id}`)}>Ver vendas</Button>
+            )}
+          </Empty>
         </Card>
       </Flex>
 

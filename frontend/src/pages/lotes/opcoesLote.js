@@ -19,6 +19,11 @@ export const CONSEQUENCIA_INATIVAR_LOTE = 'O lote não aparecerá para novas ven
 
 export const CONSEQUENCIA_REATIVAR_LOTE = 'O lote voltará a ficar disponível para novas vendas.';
 
+export function motivoEdicaoBloqueada(lote) {
+  if (!lote.quantidadeVendasAtivas) return null;
+  return `Este lote está em ${lote.quantidadeVendasAtivas} venda(s) ativa(s). Cancele as vendas para editá-lo.`;
+}
+
 export function calcularRendimento(totalLotesKg, totalColhidoKg) {
   if (!totalColhidoKg) return null;
   return (totalLotesKg / totalColhidoKg) * 100;

@@ -1,4 +1,4 @@
-import { Alert, App, Breadcrumb, Button, Flex, Input, Select, Space, Table, Tag, Typography } from 'antd';
+import { Alert, App, Breadcrumb, Button, Flex, Input, Select, Space, Table, Tag, Tooltip, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { inativarLoteCafe, listarLotesCafe, reativarLoteCafe } from '../../api/lotesCafeApi.js';
@@ -12,6 +12,7 @@ import { LoteFormModal } from './LoteFormModal.jsx';
 import {
   CONSEQUENCIA_INATIVAR_LOTE,
   CONSEQUENCIA_REATIVAR_LOTE,
+  motivoEdicaoBloqueada,
   OPCOES_PROCESSAMENTO,
   rotuloProcessamento,
 } from './opcoesLote.js';
@@ -165,6 +166,13 @@ export function Lotes() {
       render: (_, registro) => formatarQuantidade(registro.quantidade, siglaUnidadeColheita(registro.unidadeMedida)),
     },
     {
+      title: 'Saldo disponível',
+      dataIndex: 'saldoKg',
+      key: 'saldoKg',
+      align: 'right',
+      render: (saldo) => formatarQuantidade(saldo, 'kg'),
+    },
+    {
       title: 'Processamento',
       dataIndex: 'formaProcessamento',
       key: 'formaProcessamento',
@@ -189,7 +197,11 @@ export function Lotes() {
       render: (_, registro) => (
         <Space size={0}>
           <BotaoVer onClick={() => navigate(`/lotes/${registro.id}`)} />
-          <BotaoEditar onClick={() => abrirEdicao(registro)} />
+          <Tooltip title={motivoEdicaoBloqueada(registro)}>
+            <span>
+              <BotaoEditar desabilitado={registro.quantidadeVendasAtivas > 0} onClick={() => abrirEdicao(registro)} />
+            </span>
+          </Tooltip>
           <BotaoSituacao
             ativo={registro.ativo}
             nomeItem="este lote"

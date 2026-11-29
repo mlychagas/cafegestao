@@ -1,4 +1,4 @@
-import { App, Breadcrumb, Button, Card, Descriptions, Flex, Result, Spin, Tag, Typography } from 'antd';
+import { App, Breadcrumb, Button, Card, Descriptions, Flex, Result, Spin, Tag, Tooltip, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { inativarLoteCafe, obterLoteCafe, reativarLoteCafe } from '../../api/lotesCafeApi.js';
@@ -11,6 +11,7 @@ import {
   calcularRendimento,
   CONSEQUENCIA_INATIVAR_LOTE,
   CONSEQUENCIA_REATIVAR_LOTE,
+  motivoEdicaoBloqueada,
   formatarPercentual,
   FORMAS_PROCESSAMENTO,
 } from './opcoesLote.js';
@@ -121,6 +122,8 @@ export function LoteDetalhe() {
       children: formatarQuantidade(lote.quantidade, siglaUnidadeColheita(lote.unidadeMedida)),
     },
     { key: 'unidade', label: 'Unidade de medida', children: UNIDADES_COLHEITA[lote.unidadeMedida]?.rotulo },
+    { key: 'saldo', label: 'Saldo disponível', children: <strong>{formatarQuantidade(lote.saldoKg, 'kg')}</strong> },
+    { key: 'vendasAtivas', label: 'Vendas ativas', children: lote.quantidadeVendasAtivas },
     {
       key: 'processamento',
       label: 'Forma de processamento',
@@ -168,7 +171,15 @@ export function LoteDetalhe() {
         </div>
 
         <Flex gap={8} wrap>
-          <BotaoEditar naTabela={false} onClick={() => setModalAberto(true)} />
+          <Tooltip title={motivoEdicaoBloqueada(lote)}>
+            <span>
+              <BotaoEditar
+                naTabela={false}
+                desabilitado={lote.quantidadeVendasAtivas > 0}
+                onClick={() => setModalAberto(true)}
+              />
+            </span>
+          </Tooltip>
           <BotaoSituacao
             naTabela={false}
             ativo={lote.ativo}

@@ -21,6 +21,9 @@ import { Fornecedores } from "../pages/fornecedores/Fornecedores.jsx";
 import { FornecedorDetalhe } from "../pages/fornecedores/FornecedorDetalhe.jsx";
 import { Clientes } from "../pages/clientes/Clientes.jsx";
 import { ClienteDetalhe } from "../pages/clientes/ClienteDetalhe.jsx";
+import { Vendas } from "../pages/vendas/Vendas.jsx";
+import { VendaDetalhe } from "../pages/vendas/VendaDetalhe.jsx";
+import { VendaFormulario } from "../pages/vendas/VendaFormulario.jsx";
 import { Insumos } from "../pages/insumos/Insumos.jsx";
 import { Compras } from "../pages/compras/Compras.jsx";
 import { CompraDetalhe } from "../pages/compras/CompraDetalhe.jsx";
@@ -53,6 +56,10 @@ export function AppRoutes() {
                     <Route path="fornecedores/:id" element={<FornecedorDetalhe />} />
                     <Route path="clientes" element={<Clientes />} />
                     <Route path="clientes/:id" element={<ClienteDetalhe />} />
+                    <Route path="vendas" element={<Vendas />} />
+                    <Route path="vendas/nova" element={<VendaFormulario />} />
+                    <Route path="vendas/:id" element={<VendaDetalhe />} />
+                    <Route path="vendas/:id/editar" element={<VendaFormulario />} />
                     <Route path="insumos" element={<Insumos />} />
                     <Route path="compras" element={<Compras />} />
                     <Route path="compras/nova" element={<CompraFormulario />} />
